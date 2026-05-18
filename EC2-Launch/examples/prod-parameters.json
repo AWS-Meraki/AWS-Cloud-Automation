@@ -1,0 +1,8 @@
+[
+  { "ParameterKey": "EC2Name", "ParameterValue": "prod-web-server" },
+  { "ParameterKey": "InstanceType", "ParameterValue": "t3.medium" },
+  { "ParameterKey": "AMI", "ParameterValue": "ami-0c55b159cbfafe1f0" },
+  { "ParameterKey": "VolumeSize", "ParameterValue": "50" },
+  { "ParameterKey": "VolumeType", "ParameterValue": "gp3" },
+  { "ParameterKey": "AutoAssignPublicIp", "ParameterValue": "true" }
+]

@@ -1,0 +1,8 @@
+[
+  { "ParameterKey": "EC2Name", "ParameterValue": "dev-web-server" },
+  { "ParameterKey": "InstanceType", "ParameterValue": "t2.micro" },
+  { "ParameterKey": "AMI", "ParameterValue": "ami-0c55b159cbfafe1f0" },
+  { "ParameterKey": "VolumeSize", "ParameterValue": "20" },
+  { "ParameterKey": "VolumeType", "ParameterValue": "gp2" },
+  { "ParameterKey": "AutoAssignPublicIp", "ParameterValue": "true" }
+]

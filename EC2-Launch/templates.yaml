@@ -1,0 +1,48 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'EC2 Instance Deployment Template with SSM Integration'
+Parameters:
+  EC2Name:
+    Type: String
+    Description: Name for the EC2 instance(s)
+  AMI:
+    Type: AWS::EC2::Image::Id
+    Description: AMI ID for the EC2 instance(s)
+  InstanceType:
+    Type: String
+    Default: "t2.micro"
+  VolumeType:
+    Type: String
+    Default: "gp2"
+  VolumeSize:
+    Type: Number
+  AutoAssignPublicIp:
+    Type: String
+    Default: "true"
+
+Resources:
+  SSMRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${EC2Name}-SSMRole"
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+
+  EC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: !Ref AMI
+      IamInstanceProfile: !Ref EC2InstanceProfile
+      Tags:
+        - Key: Name
+          Value: !Ref EC2Name
+
+Outputs:
+  InstanceId:
+    Description: EC2 Instance ID
+    Value: !Ref EC2Instance
